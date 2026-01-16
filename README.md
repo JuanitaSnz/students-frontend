@@ -1,46 +1,116 @@
-# Getting Started with Create React App
+# Sistema de Gestión Académica - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web desarrollada en React con TypeScript para la gestión de alumnos, materias y notas.
 
-## Available Scripts
+## Tecnologías
 
-In the project directory, you can run:
+- React 18
+- TypeScript
+- Axios
+- React Router
+- CSS3
 
-### `npm start`
+## Variables de Entorno
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+La aplicación utiliza las siguientes variables de entorno:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```
+REACT_APP_API_URL=http://localhost:8080
+```
 
-### `npm test`
+Puede modificar el archivo `.env` para cambiar la URL del backend.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Requisitos Previos
 
-### `npm run build`
+- Node.js 18+ y npm
+- Docker (para despliegue con contenedor)
+- Backend ejecutándose en `http://localhost:8080`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Ejecución con Docker (Requerido para la prueba técnica)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# 1. Construir la imagen
+docker build -t students-frontend .
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 2. Ejecutar el contenedor
+docker run -p 3000:80 -e REACT_APP_API_URL=http://host.docker.internal:8080 students-frontend
+```
 
-### `npm run eject`
+La aplicación estará disponible en `http://localhost:3000`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+**Nota:** Se usa `host.docker.internal:8080` para que el contenedor Docker pueda acceder al backend que corre localmente en la máquina.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Alternativa con docker-compose
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+# 1. Levantar el servicio
+docker-compose up -d
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+# 2. Verificar que el contenedor esté corriendo
+docker-compose ps
+```
 
-## Learn More
+## Ejecución Local (Desarrollo)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+# 1. Instalar dependencias
+npm install
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# 2. Iniciar la aplicación
+npm start
+```
+
+La aplicación estará disponible en `http://localhost:3000`
+
+## Detener la Aplicación Docker
+
+```bash
+# Con docker-compose
+docker-compose down
+
+# Con docker run
+docker stop <container-id>
+```
+
+## Funcionalidades
+
+### Gestión de Alumnos
+- ✅ Listar alumnos activos
+- ✅ Crear nuevo alumno
+- ✅ Editar alumno existente
+- ✅ Eliminar alumno (desactivación lógica)
+
+### Gestión de Materias
+- ✅ Listar materias activas
+- ✅ Crear nueva materia
+- ✅ Editar materia existente
+- ✅ Eliminar materia (desactivación lógica)
+
+### Gestión de Notas
+- ✅ Registrar nota para un alumno en una materia
+- ✅ Listar notas por alumno
+- ✅ Selección de alumnos y materias (incluye inactivos para consulta histórica)
+
+## Estructura del Proyecto
+
+```
+src/
+├── components/
+│   ├── Common/          # Componentes reutilizables (Toast, Loading, EmptyState)
+│   ├── Grades/          # Gestión de notas
+│   ├── Layout/          # Navbar
+│   ├── Students/        # Gestión de alumnos
+│   └── Subjects/        # Gestión de materias
+├── services/            # Servicios API (Axios)
+├── styles/              # Estilos globales
+└── types/               # Tipos TypeScript
+```
+
+
+## Notas Técnicas
+
+- La aplicación usa desactivación lógica (soft delete) para alumnos y materias
+- Las notas históricas se mantienen incluso si el alumno o materia están inactivos
+- La conexión con el backend se configura mediante variables de entorno
+- El proyecto está optimizado para producción con build de React
+
